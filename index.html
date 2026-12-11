@@ -1,0 +1,1814 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El Portal del Amor — Baladas y Éxitos 70, 80 y 90</title>
+    <meta
+      name="description"
+      content="Emisora de radio online El Portal del Amor. Baladas y éxitos de los 70, 80 y 90. Pura música del recuerdo transmitiendo en vivo las 24 horas."
+    />
+    <meta property="og:title" content="El Portal del Amor — Baladas y Éxitos 70, 80 y 90" />
+    <meta
+      property="og:description"
+      content="Baladas y Éxitos 70, 80 y 90 • Pura música del recuerdo. Escucha en vivo las 24 horas."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      :root {
+        --wine-deep: #2a0813;
+        --wine-night: #120308;
+        --gold-warm: #d4af37;
+        --gold-soft: #f3e5ab;
+        --neon-blue: #38bdf8;
+        --cream: #faf5ee;
+        --font-serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+        --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--wine-night);
+        color: var(--cream);
+        font-family: var(--font-sans);
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background: radial-gradient(
+          ellipse 85% 55% at 50% 0%,
+          #3e0b1d 0%,
+          #2a0813 38%,
+          #120308 100%
+        );
+        background-attachment: fixed;
+        color: var(--cream);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      ::selection {
+        background: rgba(212, 175, 55, 0.3);
+        color: var(--cream);
+      }
+
+      .page-shell {
+        position: relative;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow-x: hidden;
+      }
+
+      /* Fondo ambiental nostálgico (50 % opacidad + desenfoque sutil en bordes) */
+      .ambient-layer {
+        pointer-events: none;
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .ambient-img-base,
+      .ambient-img-edge-blur {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        opacity: 0.5;
+        user-select: none;
+      }
+
+      .ambient-img-edge-blur {
+        filter: blur(4px);
+        transform: scale(1.02);
+        -webkit-mask-image: radial-gradient(
+          ellipse 82% 82% at 50% 50%,
+          transparent 64%,
+          #000 100%
+        );
+        mask-image: radial-gradient(
+          ellipse 82% 82% at 50% 50%,
+          transparent 64%,
+          #000 100%
+        );
+      }
+
+      .ambient-wine-tint {
+        position: absolute;
+        inset: 0;
+        background: rgba(42, 8, 19, 0.15);
+      }
+
+      .ambient-center-scrim {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 50% 76% at 50% 50%,
+          rgba(18, 3, 8, 0.62) 0%,
+          rgba(42, 8, 19, 0.22) 68%,
+          transparent 100%
+        );
+      }
+
+      .ambient-glow-top {
+        position: absolute;
+        top: -96px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(90vw, 720px);
+        height: 360px;
+        border-radius: 9999px;
+        background: rgba(212, 175, 55, 0.07);
+        filter: blur(110px);
+      }
+
+      .ambient-glow-mid {
+        position: absolute;
+        top: 36%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(92vw, 640px);
+        height: 420px;
+        border-radius: 9999px;
+        background: rgba(122, 24, 55, 0.18);
+        filter: blur(130px);
+      }
+
+      /* Etiqueta EN VIVO 24/7 en la esquina superior derecha */
+      .topbar {
+        position: relative;
+        z-index: 20;
+        width: 100%;
+        max-width: 1152px;
+        margin: 0 auto;
+        padding: 16px 16px 0;
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .live-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 14px;
+        border-radius: 9999px;
+        border: 1px solid rgba(212, 175, 55, 0.5);
+        background: rgba(27, 4, 12, 0.85);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 0 24px rgba(212, 175, 55, 0.22);
+      }
+
+      .live-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 9999px;
+        background: #ef4444;
+        flex-shrink: 0;
+        animation: live-blink 1.5s ease-in-out infinite;
+      }
+
+      .live-text {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        color: var(--gold-soft);
+        white-space: nowrap;
+      }
+
+      @keyframes live-blink {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+        }
+        50% {
+          opacity: 0.45;
+          transform: scale(0.88);
+          box-shadow: 0 0 10px 3px rgba(239, 68, 68, 0.45);
+        }
+      }
+
+      /* Escenario principal centrado */
+      .main-stage {
+        position: relative;
+        z-index: 10;
+        flex: 1;
+        width: 100%;
+        max-width: 896px;
+        margin: 0 auto;
+        padding: 8px 16px 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .site-header {
+        position: relative;
+        z-index: 20;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .logo-wrap {
+        width: 240px;
+        margin: 0 auto 12px;
+      }
+
+      .logo-img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: contain;
+        user-select: none;
+        pointer-events: none;
+        filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.55));
+        transition: opacity 0.3s ease;
+      }
+
+      .logo-fallback {
+        padding: 24px 16px;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-serif);
+        font-size: 1.875rem;
+        color: var(--gold-soft);
+      }
+
+      .main-title {
+        margin: 0;
+        max-width: 768px;
+        font-family: var(--font-serif);
+        font-weight: 700;
+        font-size: clamp(2rem, 4.5vw, 3.35rem);
+        line-height: 1.12;
+        letter-spacing: 0.04em;
+        text-wrap: balance;
+        background: linear-gradient(180deg, #fff3c4 0%, #d4af37 52%, #b6891b 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 2px 14px rgba(212, 175, 55, 0.26));
+      }
+
+      .subtitle {
+        margin: 10px 0 0;
+        max-width: 672px;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        letter-spacing: 0.025em;
+        color: rgba(250, 245, 238, 0.9);
+      }
+
+      .subtitle-strong {
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--gold-soft);
+      }
+
+      .subtitle-sep {
+        margin: 0 8px;
+        color: var(--gold-warm);
+      }
+
+      .subtitle-italic {
+        font-family: var(--font-serif);
+        font-style: italic;
+      }
+
+      /* Sección Rock-Ola (margen negativo superior para acercarla al subtítulo) */
+      .player-section {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: -28px;
+      }
+
+      .rockola-stage {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .rockola-halo-primary {
+        pointer-events: none;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(1);
+        width: 115%;
+        height: 105%;
+        border-radius: 9999px;
+        filter: blur(54px);
+        background: radial-gradient(
+          circle,
+          rgba(243, 229, 171, 0.22) 0%,
+          rgba(212, 175, 55, 0.14) 42%,
+          rgba(42, 8, 19, 0) 72%
+        );
+        opacity: 0.85;
+        transition: all 0.7s ease;
+      }
+
+      .is-playing .rockola-halo-primary {
+        transform: translate(-50%, -50%) scale(1.05);
+        background: radial-gradient(
+          circle,
+          rgba(243, 229, 171, 0.34) 0%,
+          rgba(212, 175, 55, 0.22) 42%,
+          rgba(42, 8, 19, 0) 74%
+        );
+        opacity: 1;
+      }
+
+      .rockola-halo-secondary {
+        pointer-events: none;
+        position: absolute;
+        top: 18%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 78%;
+        height: 62%;
+        border-radius: 9999px;
+        filter: blur(34px);
+        background: rgba(212, 175, 55, 0.14);
+        opacity: 0.8;
+        transition: opacity 0.5s ease, background 0.5s ease;
+      }
+
+      .is-playing .rockola-halo-secondary {
+        background: rgba(212, 175, 55, 0.24);
+        opacity: 1;
+      }
+
+      .rockola-wrap {
+        position: relative;
+        z-index: 10;
+        width: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .rockola-img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: contain;
+        user-select: none;
+        -webkit-mask-image: radial-gradient(
+          ellipse 100% 100% at 50% 51%,
+          #000 82%,
+          transparent 100%
+        );
+        mask-image: radial-gradient(
+          ellipse 100% 100% at 50% 51%,
+          #000 82%,
+          transparent 100%
+        );
+        filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.3))
+          drop-shadow(0 18px 28px rgba(0, 0, 0, 0.8));
+        transition: filter 0.5s ease;
+      }
+
+      .is-playing .rockola-img {
+        filter: drop-shadow(0 0 28px rgba(212, 175, 55, 0.48))
+          drop-shadow(0 18px 30px rgba(0, 0, 0, 0.85));
+      }
+
+      /* Placa metálica dorada grabada sobre la franja oscura de la rockola */
+      .rockola-plaque {
+        pointer-events: none;
+        position: absolute;
+        left: 50%;
+        top: 59.4%;
+        transform: translate(-50%, -50%);
+        width: 54%;
+        padding: 3px 10px;
+        border-radius: 4px;
+        background: linear-gradient(180deg, #33180d 0%, #1c0b05 52%, #0e0402 100%);
+        border: 1px solid rgba(212, 175, 55, 0.8);
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.9),
+          inset 0 1px 1px rgba(243, 229, 171, 0.38),
+          inset 0 -1px 1px rgba(0, 0, 0, 0.75);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .plaque-rivet {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 4px;
+        height: 4px;
+        border-radius: 9999px;
+        background: rgba(212, 175, 55, 0.85);
+        box-shadow: inset 0 0 1px rgba(0, 0, 0, 0.8);
+      }
+
+      .plaque-rivet-left {
+        left: 6px;
+      }
+
+      .plaque-rivet-right {
+        right: 6px;
+      }
+
+      .plaque-text {
+        font-family: var(--font-serif);
+        font-weight: 700;
+        font-size: 10px;
+        line-height: 1;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+        background: linear-gradient(180deg, #fff3c4 0%, #e2bd4b 55%, #9e7718 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.95));
+      }
+
+      .rockola-shadow {
+        position: relative;
+        z-index: 0;
+        margin-top: -12px;
+        width: 208px;
+        height: 20px;
+        border-radius: 9999px;
+        background: rgba(0, 0, 0, 0.7);
+        filter: blur(16px);
+      }
+
+      /* Ecualizador dorado / azul neón */
+      .eq-container {
+        width: 100%;
+        margin-top: 24px;
+        padding: 0 8px;
+      }
+
+      .eq-wrap {
+        position: relative;
+        width: 100%;
+        max-width: 448px;
+        height: 64px;
+        margin: 0 auto;
+        user-select: none;
+      }
+
+      .eq-canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* Controles del reproductor */
+      .controls-wrap {
+        width: 100%;
+        max-width: 448px;
+        margin-top: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .play-btn-outer {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .play-ping {
+        display: none;
+        position: absolute;
+        inset: -8px;
+        border-radius: 9999px;
+        border: 1px solid rgba(212, 175, 55, 0.4);
+        animation: play-ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+      }
+
+      .is-playing .play-ping {
+        display: block;
+      }
+
+      @keyframes play-ping {
+        75%,
+        100% {
+          transform: scale(1.38);
+          opacity: 0;
+        }
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .play-btn {
+        position: relative;
+        z-index: 10;
+        width: 80px;
+        height: 80px;
+        border: 0;
+        border-radius: 9999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #fff1b8 0%, #d4af37 50%, #9a7116 100%);
+        color: #1a040b;
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.42),
+          inset 0 1px 2px rgba(255, 255, 255, 0.75);
+        cursor: pointer;
+        transition: filter 150ms ease, transform 150ms ease;
+      }
+
+      .play-btn:hover {
+        filter: brightness(1.1);
+      }
+
+      .play-btn:active {
+        transform: scale(0.96);
+      }
+
+      .play-btn:focus-visible {
+        outline: 2px solid var(--gold-soft);
+        outline-offset: 4px;
+      }
+
+      .play-icon-svg {
+        width: 32px;
+        height: 32px;
+      }
+
+      .play-icon-shift {
+        transform: translateX(2px);
+      }
+
+      .spin-icon {
+        animation: spin 1s linear infinite;
+      }
+
+      .status-line {
+        margin: 0;
+        min-height: 20px;
+        font-size: 0.75rem;
+        letter-spacing: 0.025em;
+        color: rgba(243, 229, 171, 0.85);
+      }
+
+      /* Barra de volumen */
+      .volume-bar {
+        width: 100%;
+        max-width: 300px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 16px;
+        border-radius: 9999px;
+        background: rgba(28, 5, 13, 0.8);
+        border: 1px solid rgba(212, 175, 55, 0.25);
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+      }
+
+      .mute-btn {
+        min-width: 40px;
+        min-height: 40px;
+        margin-left: -6px;
+        padding: 0;
+        border: 0;
+        border-radius: 9999px;
+        background: transparent;
+        color: var(--gold-warm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: color 150ms ease, background-color 150ms ease;
+      }
+
+      .mute-btn:hover {
+        color: var(--gold-soft);
+        background: rgba(212, 175, 55, 0.1);
+      }
+
+      .mute-btn:focus-visible {
+        outline: 2px solid var(--gold-soft);
+      }
+
+      .gold-slider {
+        -webkit-appearance: none;
+        appearance: none;
+        flex: 1;
+        height: 6px;
+        border-radius: 9999px;
+        outline: none;
+        cursor: pointer;
+        background: linear-gradient(
+          to right,
+          #d4af37 0%,
+          #f3e5ab 85%,
+          rgba(212, 175, 55, 0.2) 85%,
+          rgba(212, 175, 55, 0.2) 100%
+        );
+      }
+
+      .gold-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 9999px;
+        background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 60%, #a9831d 100%);
+        border: 2px solid #2a0813;
+        box-shadow: 0 0 12px rgba(212, 175, 55, 0.55);
+        transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .gold-slider::-webkit-slider-thumb:hover {
+        transform: scale(1.15);
+        box-shadow: 0 0 16px rgba(243, 229, 171, 0.75);
+      }
+
+      .gold-slider::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border-radius: 9999px;
+        background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 60%, #a9831d 100%);
+        border: 2px solid #2a0813;
+        box-shadow: 0 0 12px rgba(212, 175, 55, 0.55);
+      }
+
+      .gold-slider:focus-visible::-webkit-slider-thumb {
+        outline: 2px solid #f3e5ab;
+        outline-offset: 2px;
+      }
+
+      .volume-pct {
+        width: 36px;
+        text-align: right;
+        font-size: 0.75rem;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        color: rgba(250, 245, 238, 0.75);
+        flex-shrink: 0;
+      }
+
+      /* Divisor dorado */
+      .gold-divider {
+        width: 128px;
+        height: 1px;
+        margin: 36px 0;
+        background: linear-gradient(
+          to right,
+          transparent,
+          rgba(212, 175, 55, 0.55),
+          transparent
+        );
+      }
+
+      /* Cabina en Vivo y WhatsApp */
+      .booth-section {
+        width: 100%;
+        max-width: 576px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .booth-copy {
+        margin: 0;
+        max-width: 512px;
+        padding: 0 8px;
+        font-size: 1rem;
+        line-height: 1.625;
+        color: rgba(250, 245, 238, 0.95);
+      }
+
+      .actions-stack {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .whatsapp-btn {
+        width: 100%;
+        min-height: 52px;
+        padding: 14px;
+        border-radius: 9999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: linear-gradient(to right, #25d366, #22c35e, #1da851);
+        color: #052410;
+        font-weight: 700;
+        font-size: 11.5px;
+        text-decoration: none;
+        white-space: nowrap;
+        box-shadow: 0 10px 28px rgba(37, 211, 102, 0.34),
+          inset 0 1px 1px rgba(255, 255, 255, 0.45);
+        transition: filter 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+      }
+
+      .whatsapp-btn:hover {
+        filter: brightness(1.05);
+        box-shadow: 0 12px 34px rgba(37, 211, 102, 0.48);
+      }
+
+      .whatsapp-btn:active {
+        transform: scale(0.98);
+      }
+
+      .whatsapp-btn:focus-visible {
+        outline: 2px solid #25d366;
+        outline-offset: 4px;
+      }
+
+      .wa-icon {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+
+      .share-btn {
+        width: 100%;
+        min-height: 46px;
+        padding: 10px 28px;
+        border-radius: 9999px;
+        border: 1px solid rgba(212, 175, 55, 0.7);
+        background: rgba(42, 8, 19, 0.7);
+        color: var(--gold-soft);
+        font-family: inherit;
+        font-weight: 500;
+        font-size: 0.875rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color 150ms ease, border-color 150ms ease,
+          transform 150ms ease;
+      }
+
+      .share-btn:hover {
+        background: rgba(212, 175, 55, 0.15);
+        border-color: var(--gold-soft);
+      }
+
+      .share-btn:active {
+        transform: scale(0.98);
+      }
+
+      .share-btn:focus-visible {
+        outline: 2px solid var(--gold-soft);
+        outline-offset: 4px;
+      }
+
+      .copy-toast-slot {
+        min-height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .copy-toast {
+        display: none;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--gold-soft);
+        background: rgba(42, 8, 19, 0.95);
+        border: 1px solid rgba(212, 175, 55, 0.4);
+        padding: 4px 16px;
+        border-radius: 9999px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      }
+
+      .copy-toast.is-visible {
+        display: inline-block;
+      }
+
+      /* Footer */
+      .site-footer {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        padding: 24px 16px;
+        text-align: center;
+        border-top: 1px solid rgba(212, 175, 55, 0.15);
+        background: rgba(18, 3, 8, 0.6);
+      }
+
+      .footer-text {
+        margin: 0;
+        font-size: 0.75rem;
+        letter-spacing: 0.025em;
+        color: rgba(250, 245, 238, 0.65);
+      }
+
+      @media (min-width: 390px) {
+        .whatsapp-btn {
+          font-size: 13px;
+        }
+      }
+
+      @media (min-width: 640px) {
+        .topbar {
+          padding: 24px 32px 0;
+        }
+        .live-text {
+          font-size: 12px;
+        }
+        .main-stage {
+          padding: 8px 32px 40px;
+        }
+        .logo-wrap {
+          width: 288px;
+          margin-bottom: 16px;
+        }
+        .subtitle {
+          font-size: 1rem;
+        }
+        .player-section {
+          margin-top: -40px;
+        }
+        .rockola-wrap {
+          width: 375px;
+        }
+        .rockola-plaque {
+          padding: 5px 14px;
+        }
+        .plaque-text {
+          font-size: 12.5px;
+        }
+        .rockola-shadow {
+          width: 272px;
+        }
+        .eq-container {
+          margin-top: 28px;
+        }
+        .eq-wrap {
+          height: 72px;
+        }
+        .play-btn {
+          width: 84px;
+          height: 84px;
+        }
+        .status-line {
+          font-size: 0.875rem;
+        }
+        .volume-bar {
+          max-width: 320px;
+        }
+        .gold-divider {
+          width: 192px;
+          margin: 44px 0;
+        }
+        .booth-copy {
+          font-size: 1.125rem;
+        }
+        .whatsapp-btn {
+          width: auto;
+          padding: 14px 32px;
+          gap: 12px;
+          font-size: 1rem;
+          letter-spacing: 0.025em;
+        }
+        .wa-icon {
+          width: 20px;
+          height: 20px;
+        }
+        .share-btn {
+          width: auto;
+          font-size: 1rem;
+        }
+        .copy-toast {
+          font-size: 0.875rem;
+        }
+        .footer-text {
+          font-size: 0.875rem;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .logo-wrap {
+          width: 320px;
+        }
+        .subtitle {
+          font-size: 1.125rem;
+        }
+        .player-section {
+          margin-top: -48px;
+        }
+        .rockola-wrap {
+          width: 430px;
+        }
+        .plaque-text {
+          font-size: 14px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .live-dot,
+        .play-ping {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="appRoot" class="page-shell">
+      <audio
+        id="radioAudio"
+        src="https://stream.zeno.fm/ufgm3qr2pa0uv"
+        preload="none"
+        playsinline
+      ></audio>
+
+      <!-- Fondo ambiental nostálgico (50 % opacidad + desenfoque sutil en bordes) -->
+      <div class="ambient-layer" aria-hidden="true">
+        <img
+          id="ambientBaseImg"
+          class="ambient-img-base"
+          src="./assets/aistudio/fondo_walkman_casetes_sueltos_1796922826875.jpg"
+          alt=""
+        />
+        <img
+          id="ambientEdgeImg"
+          class="ambient-img-edge-blur"
+          src="./assets/aistudio/fondo_walkman_casetes_sueltos_1796922826875.jpg"
+          alt=""
+        />
+        <div class="ambient-wine-tint"></div>
+        <div class="ambient-center-scrim"></div>
+        <div class="ambient-glow-top"></div>
+        <div class="ambient-glow-mid"></div>
+      </div>
+
+      <!-- Etiqueta luminosa EN VIVO 24/7 -->
+      <div class="topbar">
+        <div
+          class="live-badge"
+          role="status"
+          aria-label="Emisora en vivo las 24 horas los 7 días"
+        >
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="live-text">EN VIVO 24/7</span>
+        </div>
+      </div>
+
+      <!-- Escenario principal -->
+      <main class="main-stage">
+        <header class="site-header">
+          <div class="logo-wrap">
+            <img
+              id="logoImg"
+              class="logo-img"
+              src="./assets/aistudio/LOGO_TRANSPARENTE_NELLY_090625_9485b683.jpg"
+              alt="El Portal del Amor — Logo oficial"
+            />
+            <div id="logoFallback" class="logo-fallback">
+              <span>El Portal del Amor</span>
+            </div>
+          </div>
+
+          <h1 class="main-title">El Portal del Amor</h1>
+
+          <p class="subtitle">
+            <span class="subtitle-strong">Baladas y Éxitos 70, 80 y 90</span>
+            <span class="subtitle-sep" aria-hidden="true">•</span>
+            <span class="subtitle-italic">Pura música del recuerdo</span>
+          </p>
+        </header>
+
+        <!-- Rockola clásica + placa dorada + reproductor -->
+        <section class="player-section" aria-label="Reproductor Rock-Ola en vivo">
+          <div class="rockola-stage">
+            <div class="rockola-halo-primary" aria-hidden="true"></div>
+            <div class="rockola-halo-secondary" aria-hidden="true"></div>
+
+            <div class="rockola-wrap">
+              <img
+                id="rockolaImg"
+                class="rockola-img"
+                src="./assets/aistudio/WhatsApp_Image_2026-12-09_at_6.01.36_PM_56a93a4c.jpeg"
+                alt="La Rockola de Mamá — Rock-Ola clásica"
+              />
+              <div class="rockola-plaque" aria-hidden="true">
+                <span class="plaque-rivet plaque-rivet-left"></span>
+                <span class="plaque-text">La Rockola de Mamá</span>
+                <span class="plaque-rivet plaque-rivet-right"></span>
+              </div>
+            </div>
+
+            <div class="rockola-shadow" aria-hidden="true"></div>
+          </div>
+
+          <!-- Ecualizador visual dorado y azul neón -->
+          <div class="eq-container">
+            <div class="eq-wrap" aria-hidden="true">
+              <canvas id="eqCanvas" class="eq-canvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Controles del reproductor -->
+          <div class="controls-wrap">
+            <div class="play-btn-outer">
+              <span class="play-ping" aria-hidden="true"></span>
+              <button
+                id="playToggleBtn"
+                type="button"
+                class="play-btn"
+                aria-label="Reproducir emisora"
+                aria-pressed="false"
+              >
+                <svg
+                  id="playIcon"
+                  class="play-icon-svg play-icon-shift"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                </svg>
+                <svg
+                  id="pauseIcon"
+                  class="play-icon-svg"
+                  style="display: none"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                  <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                </svg>
+                <svg
+                  id="loaderIcon"
+                  class="play-icon-svg spin-icon"
+                  style="display: none"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+                </svg>
+              </button>
+            </div>
+
+            <p id="statusLine" class="status-line" aria-live="polite">
+              Toca Play para sintonizar en vivo
+            </p>
+
+            <!-- Barra de volumen -->
+            <div class="volume-bar">
+              <button
+                id="muteBtn"
+                type="button"
+                class="mute-btn"
+                aria-label="Silenciar sonido"
+              >
+                <svg
+                  id="volIconHigh"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path>
+                  <path d="M16 9a5 5 0 0 1 0 6"></path>
+                  <path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path>
+                </svg>
+                <svg
+                  id="volIconLow"
+                  style="display: none"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path>
+                  <path d="M16 9a5 5 0 0 1 0 6"></path>
+                </svg>
+                <svg
+                  id="volIconMute"
+                  style="display: none"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path>
+                  <line x1="22" x2="16" y1="9" y2="15"></line>
+                  <line x1="16" x2="22" y1="9" y2="15"></line>
+                </svg>
+              </button>
+
+              <input
+                id="volumeSlider"
+                type="range"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.85"
+                class="gold-slider"
+                aria-label="Control de volumen"
+              />
+
+              <span id="volumePct" class="volume-pct">85%</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="gold-divider" aria-hidden="true"></div>
+
+        <!-- Cabina en Vivo y WhatsApp -->
+        <section
+          class="booth-section"
+          aria-label="Cabina en Vivo y Saludos por WhatsApp"
+        >
+          <p class="booth-copy">
+            ¿Desde qué rincón del mundo nos escuchas hoy? Dinos tu nombre, tu ciudad y qué canción te gustaría dedicar?
+          </p>
+
+          <div class="actions-stack">
+            <a
+              id="whatsappBtn"
+              class="whatsapp-btn"
+              href="https://wa.me/584147106280?text=%C2%A1Hola!%20Les%20escribo%20a%20El%20Portal%20del%20Amor.%20Mi%20nombre%20es%20%5BTu%20Nombre%5D%2C%20los%20escucho%20desde%20%5BTu%20Ciudad%5D%20y%20me%20gustar%C3%ADa%20pedir%20la%20canci%C3%B3n..."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                class="wa-icon"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5.016L2 22l5.156-1.344c1.484.813 3.156 1.234 4.875 1.234 5.516 0 9.969-4.453 9.969-9.969C22 6.453 17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.906-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.609-.391.813-.391.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.766 1.266 1.656 2.047 1.141 1.016 2.109 1.328 2.406 1.484.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.688-.141.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"
+                ></path>
+              </svg>
+              <span>Envía tu saludo / Nota de Voz: +58 414 7106280</span>
+            </a>
+
+            <button id="shareBtn" type="button" class="share-btn">
+              <svg
+                id="shareIcon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#D4AF37"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line>
+                <line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line>
+              </svg>
+              <svg
+                id="checkIcon"
+                style="display: none"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#F3E5AB"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+              <span id="shareBtnLabel">Compartir Emisora</span>
+            </button>
+
+            <div class="copy-toast-slot" aria-live="polite">
+              <span id="copyToast" class="copy-toast">
+                ¡Enlace copiado! Compártelo con quien más quieres.
+              </span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Pie de página -->
+      <footer class="site-footer">
+        <p class="footer-text">Transmitiendo 24 horas • El Portal del Amor</p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var STREAM_URL = 'https://stream.zeno.fm/ufgm3qr2pa0uv';
+        var LOGO_SRC = './assets/aistudio/LOGO_TRANSPARENTE_NELLY_090625_9485b683.jpg';
+        var ROCKOLA_SRC = './assets/aistudio/WhatsApp_Image_2026-12-09_at_6.01.36_PM_56a93a4c.jpeg';
+        var AMBIENT_BG_SRC = './assets/aistudio/fondo_walkman_casetes_sueltos_1796922826875.jpg';
+
+        var WHATSAPP_NUMBER = '584147106280';
+        var WHATSAPP_MESSAGE =
+          '¡Hola! Les escribo a El Portal del Amor. Mi nombre es [Tu Nombre], los escucho desde [Tu Ciudad] y me gustaría pedir la canción...';
+
+        var appRoot = document.getElementById('appRoot');
+        var audio = document.getElementById('radioAudio');
+        var ambientBaseImg = document.getElementById('ambientBaseImg');
+        var ambientEdgeImg = document.getElementById('ambientEdgeImg');
+        var logoImg = document.getElementById('logoImg');
+        var logoFallback = document.getElementById('logoFallback');
+        var rockolaImg = document.getElementById('rockolaImg');
+
+        var playToggleBtn = document.getElementById('playToggleBtn');
+        var playIcon = document.getElementById('playIcon');
+        var pauseIcon = document.getElementById('pauseIcon');
+        var loaderIcon = document.getElementById('loaderIcon');
+        var statusLine = document.getElementById('statusLine');
+
+        var muteBtn = document.getElementById('muteBtn');
+        var volIconHigh = document.getElementById('volIconHigh');
+        var volIconLow = document.getElementById('volIconLow');
+        var volIconMute = document.getElementById('volIconMute');
+        var volumeSlider = document.getElementById('volumeSlider');
+        var volumePct = document.getElementById('volumePct');
+
+        var whatsappBtn = document.getElementById('whatsappBtn');
+        var shareBtn = document.getElementById('shareBtn');
+        var shareIcon = document.getElementById('shareIcon');
+        var checkIcon = document.getElementById('checkIcon');
+        var shareBtnLabel = document.getElementById('shareBtnLabel');
+        var copyToast = document.getElementById('copyToast');
+
+        ambientBaseImg.src = AMBIENT_BG_SRC;
+        ambientEdgeImg.src = AMBIENT_BG_SRC;
+        rockolaImg.src = ROCKOLA_SRC;
+        whatsappBtn.href =
+          'https://wa.me/' +
+          WHATSAPP_NUMBER +
+          '?text=' +
+          encodeURIComponent(WHATSAPP_MESSAGE);
+
+        /* Recorte suave del fondo negro del logotipo mediante Canvas */
+        (function processLogoCutout() {
+          var img = new Image();
+          img.src = LOGO_SRC;
+          img.onload = function () {
+            try {
+              var w = img.naturalWidth;
+              var h = img.naturalHeight;
+              if (!w || !h) return;
+
+              var canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              var ctx = canvas.getContext('2d', { willReadFrequently: true });
+              if (!ctx) return;
+
+              ctx.drawImage(img, 0, 0);
+              var imageData = ctx.getImageData(0, 0, w, h);
+              var data = imageData.data;
+              var featherX = Math.max(4, w * 0.04);
+              var featherY = Math.max(4, h * 0.035);
+
+              for (var y = 0; y < h; y++) {
+                var edgeY = Math.min(y / featherY, (h - 1 - y) / featherY, 1);
+                for (var x = 0; x < w; x++) {
+                  var p = (y * w + x) * 4;
+                  var maxC = Math.max(data[p], data[p + 1], data[p + 2]);
+                  var alpha = 255;
+
+                  if (maxC <= 18) {
+                    alpha = 0;
+                  } else if (maxC < 52) {
+                    alpha = Math.round(255 * Math.pow((maxC - 18) / 34, 1.35));
+                  }
+
+                  var edgeX = Math.min(x / featherX, (w - 1 - x) / featherX, 1);
+                  var edgeFactor = Math.min(edgeX, edgeY);
+                  if (edgeFactor < 1) {
+                    alpha = Math.round(alpha * Math.pow(edgeFactor, 1.2));
+                  }
+                  data[p + 3] = alpha;
+                }
+              }
+
+              ctx.putImageData(imageData, 0, 0);
+              logoImg.src = canvas.toDataURL('image/png');
+            } catch (e) {
+              logoImg.style.mixBlendMode = 'lighten';
+            }
+          };
+          img.onerror = function () {
+            logoImg.style.display = 'none';
+            logoFallback.style.display = 'flex';
+          };
+        })();
+
+        /* Ecualizador visual dorado / azul neón (animado únicamente al sonar la música) */
+        var eqCanvas = document.getElementById('eqCanvas');
+        var eqCtx = eqCanvas.getContext('2d');
+        var prefersReducedMotion =
+          window.matchMedia &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var eqAnimId = null;
+        var eqEnergy = 0;
+        var eqPhase = 0;
+        var eqLastTargetUpdate = 0;
+        var barCount = 36;
+        var barHeights = new Float32Array(barCount).fill(0.06);
+        var barTargets = new Float32Array(barCount).fill(0.06);
+        var isPlaying = false;
+
+        function resizeEqCanvas() {
+          var parent = eqCanvas.parentElement;
+          if (!parent || !eqCtx) return;
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          eqCanvas.width = Math.max(1, Math.floor(parent.clientWidth * dpr));
+          eqCanvas.height = Math.max(1, Math.floor(parent.clientHeight * dpr));
+          eqCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawEqualizer(timestamp) {
+          if (!eqCtx) return;
+          var parent = eqCanvas.parentElement;
+          var width = parent ? parent.clientWidth : 360;
+          var height = parent ? parent.clientHeight : 64;
+          eqCtx.clearRect(0, 0, width, height);
+
+          var targetEnergy = isPlaying ? 1 : 0;
+          eqEnergy += (targetEnergy - eqEnergy) * (isPlaying ? 0.12 : 0.15);
+
+          if (isPlaying && !prefersReducedMotion) {
+            eqPhase += 0.055;
+            if (timestamp - eqLastTargetUpdate > 110) {
+              eqLastTargetUpdate = timestamp;
+              for (var i = 0; i < barCount; i++) {
+                var centerBias = 1 - Math.abs((i / (barCount - 1)) * 2 - 1) * 0.45;
+                var harmonic =
+                  Math.sin(i * 0.45 + eqPhase * 1.4) * 0.25 +
+                  Math.cos(i * 0.22 - eqPhase * 0.9) * 0.2;
+                barTargets[i] = Math.min(
+                  1,
+                  Math.max(0.12, (0.3 + harmonic + Math.random() * 0.55) * centerBias)
+                );
+              }
+            }
+          } else {
+            for (var j = 0; j < barCount; j++) {
+              barTargets[j] = 0.06;
+            }
+          }
+
+          var centerY = height * 0.52;
+
+          var lineGrad = eqCtx.createLinearGradient(0, 0, width, 0);
+          lineGrad.addColorStop(0, 'rgba(212, 175, 55, 0)');
+          lineGrad.addColorStop(0.22, 'rgba(56, 189, 248, 0.45)');
+          lineGrad.addColorStop(0.5, 'rgba(243, 229, 171, 0.72)');
+          lineGrad.addColorStop(0.78, 'rgba(56, 189, 248, 0.45)');
+          lineGrad.addColorStop(1, 'rgba(212, 175, 55, 0)');
+
+          eqCtx.strokeStyle = lineGrad;
+          eqCtx.lineWidth = 1;
+          eqCtx.beginPath();
+          eqCtx.moveTo(0, centerY);
+          eqCtx.lineTo(width, centerY);
+          eqCtx.stroke();
+
+          var slotWidth = width / barCount;
+          var barWidth = Math.max(2, Math.min(5, slotWidth * 0.48));
+          var maxAmp = height * 0.42;
+
+          for (var b = 0; b < barCount; b++) {
+            barHeights[b] += (barTargets[b] - barHeights[b]) * 0.18;
+            var effectiveAmp =
+              prefersReducedMotion && isPlaying
+                ? (0.28 + 0.22 * Math.sin(b * 0.5)) * maxAmp
+                : Math.max(2, barHeights[b] * maxAmp * (0.15 + 0.85 * eqEnergy));
+
+            var x = b * slotWidth + (slotWidth - barWidth) / 2;
+            var edgeFade = Math.sin((b / (barCount - 1)) * Math.PI);
+            var alpha = (0.28 + 0.72 * edgeFade) * (isPlaying ? 0.95 : 0.35);
+
+            var barGrad = eqCtx.createLinearGradient(
+              0,
+              centerY - effectiveAmp,
+              0,
+              centerY + effectiveAmp
+            );
+            if (b % 3 === 1) {
+              barGrad.addColorStop(0, 'rgba(125, 211, 252, ' + alpha + ')');
+              barGrad.addColorStop(0.45, 'rgba(56, 189, 248, ' + alpha * 0.9 + ')');
+              barGrad.addColorStop(1, 'rgba(212, 175, 55, ' + alpha * 0.85 + ')');
+            } else {
+              barGrad.addColorStop(0, 'rgba(243, 229, 171, ' + alpha + ')');
+              barGrad.addColorStop(0.5, 'rgba(212, 175, 55, ' + alpha + ')');
+              barGrad.addColorStop(1, 'rgba(170, 128, 30, ' + alpha * 0.75 + ')');
+            }
+
+            eqCtx.fillStyle = barGrad;
+            var hBar = Math.max(2, effectiveAmp * 2);
+            var yBar = centerY - hBar / 2;
+            var r = barWidth / 2;
+
+            eqCtx.beginPath();
+            if (typeof eqCtx.roundRect === 'function') {
+              eqCtx.roundRect(x, yBar, barWidth, hBar, r);
+            } else {
+              eqCtx.rect(x, yBar, barWidth, hBar);
+            }
+            eqCtx.fill();
+          }
+
+          if (eqEnergy > 0.02 && !prefersReducedMotion) {
+            eqCtx.beginPath();
+            eqCtx.lineWidth = 1.6;
+            var goldWaveGrad = eqCtx.createLinearGradient(0, 0, width, 0);
+            goldWaveGrad.addColorStop(0, 'rgba(243, 229, 171, 0)');
+            goldWaveGrad.addColorStop(0.25, 'rgba(243, 229, 171, ' + 0.55 * eqEnergy + ')');
+            goldWaveGrad.addColorStop(0.5, 'rgba(255, 244, 204, ' + 0.7 * eqEnergy + ')');
+            goldWaveGrad.addColorStop(0.75, 'rgba(212, 175, 55, ' + 0.55 * eqEnergy + ')');
+            goldWaveGrad.addColorStop(1, 'rgba(212, 175, 55, 0)');
+            eqCtx.strokeStyle = goldWaveGrad;
+
+            for (var px = 0; px <= width; px += 3) {
+              var env = Math.sin((px / width) * Math.PI);
+              var py = centerY + Math.sin(px * 0.022 + eqPhase) * (height * 0.24) * env;
+              if (px === 0) eqCtx.moveTo(px, py);
+              else eqCtx.lineTo(px, py);
+            }
+            eqCtx.stroke();
+
+            eqCtx.beginPath();
+            eqCtx.lineWidth = 1.3;
+            var neonWaveGrad = eqCtx.createLinearGradient(0, 0, width, 0);
+            neonWaveGrad.addColorStop(0, 'rgba(56, 189, 248, 0)');
+            neonWaveGrad.addColorStop(0.25, 'rgba(56, 189, 248, ' + 0.5 * eqEnergy + ')');
+            neonWaveGrad.addColorStop(0.5, 'rgba(125, 211, 252, ' + 0.65 * eqEnergy + ')');
+            neonWaveGrad.addColorStop(0.75, 'rgba(56, 189, 248, ' + 0.5 * eqEnergy + ')');
+            neonWaveGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+            eqCtx.strokeStyle = neonWaveGrad;
+
+            for (var nx = 0; nx <= width; nx += 3) {
+              var nEnv = Math.sin((nx / width) * Math.PI);
+              var ny = centerY + Math.sin(nx * 0.036 - eqPhase * 1.4) * (height * 0.17) * nEnv;
+              if (nx === 0) eqCtx.moveTo(nx, ny);
+              else eqCtx.lineTo(nx, ny);
+            }
+            eqCtx.stroke();
+          }
+
+          if (isPlaying || eqEnergy > 0.01) {
+            eqAnimId = requestAnimationFrame(drawEqualizer);
+          } else {
+            eqAnimId = null;
+          }
+        }
+
+        function startEqualizerLoop() {
+          if (eqAnimId === null) {
+            eqAnimId = requestAnimationFrame(drawEqualizer);
+          }
+        }
+
+        resizeEqCanvas();
+        if (typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(resizeEqCanvas).observe(eqCanvas.parentElement);
+        } else {
+          window.addEventListener('resize', resizeEqCanvas);
+        }
+        startEqualizerLoop();
+
+        /* Reproductor HTML5 en vivo (Zeno.fm) con reconexión automática */
+        var status = 'idle';
+        var shouldPlay = false;
+        var retryCount = 0;
+        var retryTimer = null;
+        var shareTimer = null;
+        var isMuted = false;
+        var volume = 0.85;
+
+        try {
+          var savedVol = localStorage.getItem('portal_del_amor_volume');
+          if (savedVol !== null) {
+            var parsed = Number(savedVol);
+            if (!isNaN(parsed) && parsed >= 0 && parsed <= 1) {
+              volume = parsed;
+            }
+          }
+        } catch (e) {}
+
+        function syncVolumeUI() {
+          var effective = isMuted ? 0 : volume;
+          var pct = Math.round(effective * 100);
+          audio.volume = effective;
+          audio.muted = isMuted;
+          volumeSlider.value = String(effective);
+          volumePct.textContent = pct + '%';
+          volumeSlider.style.background =
+            'linear-gradient(to right, #D4AF37 0%, #F3E5AB ' +
+            pct +
+            '%, rgba(212, 175, 55, 0.2) ' +
+            pct +
+            '%, rgba(212, 175, 55, 0.2) 100%)';
+
+          volIconMute.style.display = isMuted || effective === 0 ? 'block' : 'none';
+          volIconLow.style.display =
+            !isMuted && effective > 0 && effective < 0.5 ? 'block' : 'none';
+          volIconHigh.style.display =
+            !isMuted && effective >= 0.5 ? 'block' : 'none';
+
+          muteBtn.setAttribute(
+            'aria-label',
+            isMuted || effective === 0 ? 'Activar sonido' : 'Silenciar sonido'
+          );
+
+          try {
+            localStorage.setItem('portal_del_amor_volume', String(volume));
+          } catch (e) {}
+        }
+
+        function setPlayerStatus(nextStatus) {
+          status = nextStatus;
+          isPlaying = status === 'playing';
+          var isBuffering = status === 'connecting' || status === 'reconnecting';
+
+          appRoot.classList.toggle('is-playing', isPlaying);
+          playToggleBtn.setAttribute('aria-pressed', String(isPlaying));
+          playToggleBtn.setAttribute(
+            'aria-label',
+            isPlaying || isBuffering ? 'Pausar emisora' : 'Reproducir emisora'
+          );
+
+          loaderIcon.style.display = isBuffering ? 'block' : 'none';
+          pauseIcon.style.display = !isBuffering && isPlaying ? 'block' : 'none';
+          playIcon.style.display = !isBuffering && !isPlaying ? 'block' : 'none';
+
+          var messages = {
+            connecting: 'Conectando con cabina en vivo...',
+            reconnecting: 'Reconectando señal en vivo...',
+            playing: 'Sonando ahora • Señal en vivo',
+            paused: 'Transmisión en pausa',
+            error: 'No se pudo conectar · Toca Play para reintentar',
+            idle: 'Toca Play para sintonizar en vivo',
+          };
+          statusLine.textContent = messages[status] || messages.idle;
+
+          startEqualizerLoop();
+        }
+
+        function clearRetryTimer() {
+          if (retryTimer !== null) {
+            clearTimeout(retryTimer);
+            retryTimer = null;
+          }
+        }
+
+        function connectAndPlay(forceReload) {
+          clearRetryTimer();
+          shouldPlay = true;
+          setPlayerStatus(status === 'reconnecting' ? 'reconnecting' : 'connecting');
+
+          try {
+            if (forceReload || !audio.currentSrc || audio.ended || audio.error) {
+              audio.src = STREAM_URL;
+              audio.load();
+            }
+            syncVolumeUI();
+            var playPromise = audio.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(function () {
+                if (shouldPlay) setPlayerStatus('error');
+              });
+            }
+          } catch (e) {
+            if (shouldPlay) setPlayerStatus('error');
+          }
+        }
+
+        function scheduleReconnect() {
+          if (!shouldPlay) return;
+          clearRetryTimer();
+
+          if (retryCount >= 5) {
+            shouldPlay = false;
+            setPlayerStatus('error');
+            return;
+          }
+
+          retryCount += 1;
+          setPlayerStatus('reconnecting');
+          var delayMs = Math.min(2000 * retryCount, 6000);
+          retryTimer = setTimeout(function () {
+            if (shouldPlay) connectAndPlay(true);
+          }, delayMs);
+        }
+
+        playToggleBtn.addEventListener('click', function () {
+          var isBuffering = status === 'connecting' || status === 'reconnecting';
+          if (shouldPlay && (isPlaying || isBuffering)) {
+            clearRetryTimer();
+            shouldPlay = false;
+            retryCount = 0;
+            audio.pause();
+            setPlayerStatus('paused');
+            return;
+          }
+          retryCount = 0;
+          var needsFresh = status === 'paused' || status === 'error';
+          connectAndPlay(needsFresh);
+        });
+
+        volumeSlider.addEventListener('input', function (e) {
+          var val = Number(e.target.value);
+          volume = val;
+          if (val > 0 && isMuted) isMuted = false;
+          else if (val === 0) isMuted = true;
+          syncVolumeUI();
+        });
+
+        muteBtn.addEventListener('click', function () {
+          if (isMuted && volume === 0) volume = 0.6;
+          isMuted = !isMuted;
+          syncVolumeUI();
+        });
+
+        audio.addEventListener('playing', function () {
+          clearRetryTimer();
+          retryCount = 0;
+          setPlayerStatus('playing');
+          if ('mediaSession' in navigator) {
+            navigator.mediaSession.playbackState = 'playing';
+          }
+        });
+
+        audio.addEventListener('waiting', function () {
+          if (shouldPlay) setPlayerStatus('connecting');
+        });
+
+        audio.addEventListener('pause', function () {
+          if (!shouldPlay) {
+            setPlayerStatus(status === 'idle' ? 'idle' : 'paused');
+            if ('mediaSession' in navigator) {
+              navigator.mediaSession.playbackState = 'paused';
+            }
+          }
+        });
+
+        function onStreamIssue() {
+          if (shouldPlay) scheduleReconnect();
+        }
+
+        audio.addEventListener('stalled', onStreamIssue);
+        audio.addEventListener('error', onStreamIssue);
+        audio.addEventListener('ended', onStreamIssue);
+
+        if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
+          try {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: 'El Portal del Amor',
+              artist: 'Baladas y Éxitos 70, 80 y 90',
+              album: 'Pura música del recuerdo • En Vivo 24/7',
+              artwork: [{ src: LOGO_SRC, sizes: '512x512', type: 'image/jpeg' }],
+            });
+            navigator.mediaSession.setActionHandler('play', function () {
+              connectAndPlay(true);
+            });
+            navigator.mediaSession.setActionHandler('pause', function () {
+              clearRetryTimer();
+              shouldPlay = false;
+              audio.pause();
+              setPlayerStatus('paused');
+            });
+          } catch (e) {}
+        }
+
+        /* Botón Compartir Emisora */
+        function showCopiedConfirmation() {
+          shareIcon.style.display = 'none';
+          checkIcon.style.display = 'inline-block';
+          shareBtnLabel.textContent = '¡Enlace copiado!';
+          copyToast.classList.add('is-visible');
+
+          if (shareTimer !== null) clearTimeout(shareTimer);
+          shareTimer = setTimeout(function () {
+            shareIcon.style.display = 'inline-block';
+            checkIcon.style.display = 'none';
+            shareBtnLabel.textContent = 'Compartir Emisora';
+            copyToast.classList.remove('is-visible');
+          }, 3200);
+        }
+
+        function copyFallback(text) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showCopiedConfirmation();
+          } finally {
+            document.body.removeChild(ta);
+          }
+        }
+
+        shareBtn.addEventListener('click', function () {
+          var url = window.location.href;
+          var shareData = {
+            title: 'El Portal del Amor — Baladas y Éxitos 70, 80 y 90',
+            text: 'Escucha conmigo El Portal del Amor: Baladas y éxitos 70, 80 y 90. ¡Pura música del recuerdo!',
+            url: url,
+          };
+
+          if (navigator.share) {
+            navigator.share(shareData).catch(function (err) {
+              if (!err || err.name !== 'AbortError') {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                  navigator.clipboard
+                    .writeText(url)
+                    .then(showCopiedConfirmation)
+                    .catch(function () {
+                      copyFallback(url);
+                    });
+                } else {
+                  copyFallback(url);
+                }
+              }
+            });
+            return;
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard
+              .writeText(url)
+              .then(showCopiedConfirmation)
+              .catch(function () {
+                copyFallback(url);
+              });
+          } else {
+            copyFallback(url);
+          }
+        });
+
+        syncVolumeUI();
+      })();
+    </script>
+  </body>
+</html>
