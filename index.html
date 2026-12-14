@@ -1248,7 +1248,15 @@
                 <polyline points="20 6 9 17 4 12" />
               </svg>
               <span id="share-label">Compartir Emisora</span>
-            </button>
+            </button>          <button id="install-app-btn" type="button" class="share-btn" style="border-color: rgba(243, 229, 171, 0.55); color: #F3E5AB;">
+            <svg class="share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Descargar App</span>
+          </button>
+
 
             <div class="toast-slot" aria-live="polite">
               <span id="toast-badge" class="toast-badge">
@@ -1814,6 +1822,28 @@
       });
     }
   </script>
+      <script>
+    let deferredPrompt;
+    const installBtn = document.getElementById('install-app-btn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+        } else {
+          alert('Para instalar El Portal del Amor en tu pantalla de inicio:\n\n• Android / Chrome: Toca los 3 puntitos (⋮) arriba a la derecha y elige "Instalar aplicación" o "Agregar a la pantalla principal".\n• iPhone / Safari: Toca el botón Compartir (cuadro con flecha hacia arriba) y elige "Agregar a inicio".');
+        }
+      });
+    }
+  </script>
+
 
   </body>
 </html>
