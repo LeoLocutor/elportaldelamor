@@ -1,0 +1,24 @@
+{
+  "name": "El Portal del Amor - La Rockola de Mamá",
+  "short_name": "Portal del Amor",
+  "description": "Baladas y Éxitos 70, 80 y 90 • Pura música del recuerdo en vivo 24/7.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#120308",
+  "theme_color": "#2A0813",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./assets/aistudio/LOGO_TRANSPARENTE_NELLY_090625_9485b683.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/aistudio/LOGO_TRANSPARENTE_NELLY_090625_9485b683.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
