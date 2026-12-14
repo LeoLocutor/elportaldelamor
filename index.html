@@ -148,6 +148,26 @@
         background: rgba(122, 24, 55, 0.18);
         filter: blur(130px);
       }
+@media (max-width: 767px) {
+  .ambient-photo,
+  .ambient-photo-blur {
+    width: 100%;
+    height: auto;
+    top: 2%;
+    bottom: auto;
+    object-fit: contain;
+    opacity: 0.50;
+  }
+  .ambient-scrim {
+    background: radial-gradient(
+      ellipse 52% 46% at 50% 48%,
+      rgba(18, 3, 8, 0.22) 0%,
+      rgba(42, 8, 19, 0.08) 62%,
+      transparent 100%
+    );
+  }
+}
+
 
       /* =========================================================
          ETIQUETA SUPERIOR EN VIVO 24/7
